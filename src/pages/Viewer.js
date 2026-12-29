@@ -59,6 +59,13 @@ function Viewer({ onMenuClick }) {
 		});
 	};
 
+	const handleToSheet = () => {
+		dispatch(setCurrentScreen('/sheet-generator'));
+		navigate('/sheet-generator', {
+			state: { sheetInput: jsonData, sheetName: 'JSON Editor' }
+		});
+	};
+
 	return (
 		<div className="p-4 tool-page-bg theme-cyan d-flex flex-column min-vh-100">
 			<div className="glass-panel flex-grow-1 p-0 overflow-hidden border-0 d-flex flex-column">
@@ -107,6 +114,14 @@ function Viewer({ onMenuClick }) {
 							onClick={handleToAnalyser}
 						>
 							↗ ANALYSER
+						</Button>
+						<Button
+							variant="none"
+							size="sm"
+							className="hud-btn-secondary fw-bold py-1"
+							onClick={handleToSheet}
+						>
+							↗ SHEET
 						</Button>
 						<Button
 							variant="none"

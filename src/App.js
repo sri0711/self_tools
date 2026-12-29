@@ -19,6 +19,8 @@ import urlIconUrl from './images/url-icon.svg';
 import analyzeIconUrl from './images/analyze-icon.svg';
 import validatorIconUrl from './images/validator-icon.svg';
 import DataBridgeIconUrl from './images/data-bridge-icon.svg';
+import sheetGeneratorIconUrl from './images/sheet-generator-icon.svg';
+import migration from './Databases/migration';
 
 const Home = lazy(() => import('./pages/Home'));
 const DashBoard = lazy(() => import('./pages/DashBoard'));
@@ -30,6 +32,7 @@ const JSONModelGenerator = lazy(() => import('./pages/JSONModelGenerator'));
 const JsonAnalyzer = lazy(() => import('./pages/JsonAnalyzer'));
 const JsonValidator = lazy(() => import('./pages/JsonValidator'));
 const DataBridge = lazy(() => import('./pages/DataBridge'));
+const SheetGenerator = lazy(() => import('./pages/SheetGenerator'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 const screenThemes = {
@@ -42,7 +45,8 @@ const screenThemes = {
 	'/json-model-generator': 'theme-red',
 	'/json-analyser': 'theme-orange',
 	'/json-validator': 'theme-blue',
-	'/data-bridge': 'theme-teal'
+	'/data-bridge': 'theme-teal',
+	'/sheet-generator': 'theme-lime'
 };
 
 function PageTitleUpdater() {
@@ -59,7 +63,9 @@ function PageTitleUpdater() {
 			'/json-model-generator': 'JSON Model Generator | Self Tools',
 			'/json-analyser': 'JSON Analyser | Self Tools',
 			'/json-validator': 'JSON Validator | Self Tools',
-			'/data-bridge': 'Data Bridge | Self Tools'
+			'/data-bridge': 'Data Bridge | Self Tools',
+			'/sheet-generator': 'Sheet Generator | Self Tools',
+			'/not-found': 'Not Found | Self Tools'
 		};
 		document.title = titles[location.pathname] || 'Not Found | Self Tools';
 
@@ -72,7 +78,8 @@ function PageTitleUpdater() {
 			'/json-model-generator': modelIconUrl,
 			'/json-analyser': analyzeIconUrl,
 			'/json-validator': validatorIconUrl,
-			'/data-bridge': DataBridgeIconUrl
+			'/data-bridge': DataBridgeIconUrl,
+			'/sheet-generator': sheetGeneratorIconUrl
 		};
 
 		let link = document.querySelector("link[rel~='icon']");
@@ -119,6 +126,7 @@ function App() {
 		if (currentScreen !== basePath) {
 			window.location.hash = currentScreen;
 		}
+		migration.migration();
 	}, [basePath, currentScreen]);
 
 	useEffect(() => {
@@ -218,6 +226,12 @@ function App() {
 							path="/data-bridge"
 							element={
 								<DataBridge onMenuClick={handleMenuClick} />
+							}
+						/>
+						<Route
+							path="/sheet-generator"
+							element={
+								<SheetGenerator onMenuClick={handleMenuClick} />
 							}
 						/>
 						<Route path="*" element={<NotFound />} />

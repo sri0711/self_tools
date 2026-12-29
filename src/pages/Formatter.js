@@ -152,14 +152,16 @@ function Formatter({ onMenuClick }) {
 
 				<Button
 					variant="none"
-					className="hud-btn-primary fw-bold px-4 py-2"
+					size="sm"
+					className="hud-btn-primary fw-bold"
 					onClick={handleFormat}
 				>
 					[ FORMAT CODE ]
 				</Button>
 				<Button
 					variant="none"
-					className="hud-btn-secondary fw-bold px-4 py-2"
+					size="sm"
+					className="hud-btn-secondary fw-bold"
 					onClick={onMenuClick}
 				>
 					[ ☰ MENU ]
