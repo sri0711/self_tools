@@ -1,0 +1,219 @@
+.sheet-toolbar {
+	position: relative;
+	z-index: 20;
+	overflow: visible;
+}
+
+.sheet-toolbar .dropdown {
+	position: relative;
+}
+
+.sheet-toolbar .dropdown-menu {
+	z-index: 2000;
+}
+
+.sheet-workbook {
+	flex: 1;
+	min-height: 420px;
+	position: relative;
+	z-index: 0;
+}
+
+.sheet-formula-bar {
+	min-height: 42px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	background: rgba(0, 0, 0, 0.18);
+}
+
+.sheet-cell-name {
+	width: 72px;
+	padding: 0 12px;
+	color: #63b814;
+	text-align: center;
+	border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sheet-formula-symbol {
+	padding: 0 12px;
+	color: #94a3b8;
+	font-family: Georgia, serif;
+	font-style: italic;
+}
+
+.sheet-formula-input {
+	height: 32px;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	color: #f8fafc !important;
+	box-shadow: none !important;
+}
+
+.sheet-grid-container {
+	overflow: auto;
+	background: rgba(2, 6, 23, 0.42);
+}
+
+.sheet-grid {
+	border-collapse: separate;
+	border-spacing: 0;
+	table-layout: fixed;
+	width: 100%;
+	height: 100%;
+	min-width: 1000px;
+}
+
+.sheet-grid th,
+.sheet-grid td {
+	height: 32px;
+	padding: 0;
+	border-right: 1px solid rgba(255, 255, 255, 0.08);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sheet-grid thead th {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	width: calc((100% - 48px) / 10);
+	background: #111827;
+	color: #94a3b8;
+	text-align: center;
+	font-family: monospace;
+	font-size: 0.75rem;
+}
+
+.sheet-corner {
+	left: 0;
+	z-index: 3 !important;
+	width: 48px !important;
+}
+
+.sheet-row-header {
+	position: sticky;
+	left: 0;
+	z-index: 1;
+	width: 48px;
+	background: #111827;
+	color: #94a3b8;
+	text-align: center;
+	font-family: monospace;
+	font-size: 0.75rem;
+}
+
+.sheet-cell {
+	background: rgba(15, 23, 42, 0.72);
+}
+
+.sheet-cell.selected {
+	outline: 2px solid #63b814;
+	outline-offset: -2px;
+	background: rgba(99, 184, 20, 0.08);
+}
+
+.sheet-cell input {
+	width: 100%;
+	height: 31px;
+	padding: 0 6px;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: #f8fafc;
+	font-family: monospace;
+	font-size: 0.82rem;
+}
+
+.sheet-tabs {
+	min-height: 38px;
+	padding: 0 8px;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+	background: rgba(0, 0, 0, 0.24);
+}
+
+.sheet-tab-item {
+	display: inline-flex;
+	align-items: center;
+	height: 30px;
+	border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sheet-tab {
+	height: 30px;
+	padding: 0 14px;
+	border: 0;
+	background: transparent;
+	color: #94a3b8;
+	font-family: monospace;
+	font-size: 0.78rem;
+}
+
+.sheet-tab-item.active {
+	border-top: 2px solid #63b814;
+	background: rgba(99, 184, 20, 0.1);
+}
+
+.sheet-tab-item.active .sheet-tab {
+	color: #63b814;
+}
+
+.sheet-tab-rename {
+	width: 120px;
+	height: 26px;
+	padding: 0 8px;
+	border: 1px solid #63b814;
+	outline: 0;
+	background: #0f172a;
+	color: #f8fafc;
+	font-family: monospace;
+	font-size: 0.78rem;
+}
+
+.sheet-rename-tab {
+	height: 28px;
+	padding: 0 6px;
+	color: #94a3b8 !important;
+	line-height: 1;
+}
+
+.sheet-rename-tab:hover {
+	color: #63b814 !important;
+}
+
+.sheet-delete-tab {
+	height: 28px;
+	padding: 0 7px;
+	color: #94a3b8 !important;
+	line-height: 1;
+}
+
+.sheet-delete-tab:hover:not(:disabled) {
+	color: #f87171 !important;
+}
+
+.sheet-delete-tab:disabled {
+	opacity: 0.3;
+}
+
+.sheet-add-tab {
+	height: 30px;
+	padding: 0 10px;
+	color: #63b814 !important;
+	font-weight: bold;
+}
+
+.sheet-send-menu {
+	border: 1px solid rgba(99, 184, 20, 0.35);
+	background: #0f172a;
+}
+
+.sheet-send-menu .dropdown-item {
+	color: #cbd5e1;
+	font-family: monospace;
+	font-size: 0.85rem;
+}
+
+.sheet-send-menu .dropdown-item:hover,
+.sheet-send-menu .dropdown-item:focus {
+	background: rgba(99, 184, 20, 0.12);
+	color: #63b814;
+}

@@ -204,9 +204,10 @@ function JSONModelGenerator({ onMenuClick }) {
 
 					<Button
 						variant="none"
+						size="sm"
 						onClick={() => setShowOptModal(true)}
 						disabled={allOptional}
-						className="hud-btn-secondary fw-bold px-4 py-2"
+						className="hud-btn-secondary fw-bold text-nowrap"
 						style={{
 							outline: 'none',
 							boxShadow: 'none',
@@ -220,14 +221,16 @@ function JSONModelGenerator({ onMenuClick }) {
 
 					<Button
 						variant="none"
-						className="hud-btn-secondary fw-bold px-4 py-2"
+						size="sm"
+						className="hud-btn-secondary fw-bold text-nowrap"
 						onClick={handleCopy}
 					>
 						[ {copyStatus.toUpperCase()} ]
 					</Button>
 					<Button
 						variant="none"
-						className="hud-btn-secondary fw-bold px-4 py-2"
+						size="sm"
+						className="hud-btn-secondary fw-bold text-nowrap"
 						onClick={onMenuClick}
 					>
 						[ ☰ MENU ]
@@ -386,7 +389,8 @@ function JSONModelGenerator({ onMenuClick }) {
 				<Modal.Footer>
 					<Button
 						variant="none"
-						className="hud-btn-secondary fw-bold"
+						size="sm"
+						className="hud-btn-secondary fw-bold text-nowrap"
 						onClick={() => setShowOptModal(false)}
 					>
 						[ DONE ]

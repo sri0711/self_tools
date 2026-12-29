@@ -15,7 +15,8 @@ const availableScreens = {
 	'/json-model-generator': 'JSON Model Generator',
 	'/json-analyser': 'JSON Analyser',
 	'/json-validator': 'JSON Validator',
-	'/data-bridge': 'Data Bridge'
+	'/data-bridge': 'Data Bridge',
+	'/sheet-generator': 'Sheet Generator'
 };
 
 const screenThemes = {
@@ -28,7 +29,8 @@ const screenThemes = {
 	'/json-model-generator': 'theme-red',
 	'/json-analyser': 'theme-orange',
 	'/json-validator': 'theme-blue',
-	'/data-bridge': 'theme-teal'
+	'/data-bridge': 'theme-teal',
+	'/sheet-generator': 'theme-lime'
 };
 
 function AppDrawer({ show, onHide, onItemClick }) {
@@ -142,6 +144,14 @@ function AppDrawer({ show, onHide, onItemClick }) {
 						onClick={clickHandler}
 					>
 						Data Bridge
+					</Link>
+
+					<Link
+						to="/sheet-generator"
+						className={getLinkClass('/sheet-generator')}
+						onClick={clickHandler}
+					>
+						Sheet Generator
 					</Link>
 
 					{currentScreen === '/viewer' && <JsonViewerThemes />}

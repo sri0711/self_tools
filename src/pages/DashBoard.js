@@ -156,6 +156,16 @@ function DashBoard({ onMenuClick }) {
 		});
 	};
 
+	const handleToSheet = () => {
+		dispatch(setCurrentScreen('/sheet-generator'));
+		navigate('/sheet-generator', {
+			state: {
+				sheetInput: filteredData,
+				sheetName: 'Data Dashboard'
+			}
+		});
+	};
+
 	return (
 		<div className="p-4 tool-page-bg theme-amber d-flex flex-column min-vh-100">
 			<FileHandlerModel />
@@ -223,6 +233,15 @@ function DashBoard({ onMenuClick }) {
 								onClick={handleToAnalyser}
 							>
 								↗ ANALYSER
+							</Button>
+							<Button
+								variant="none"
+								size="sm"
+								className="hud-btn-secondary fw-bold py-1"
+								title="Send the currently displayed rows to Sheet Generator"
+								onClick={handleToSheet}
+							>
+								↗ SHEET
 							</Button>
 							<Button
 								variant="none"

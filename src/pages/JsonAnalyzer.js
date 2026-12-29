@@ -269,6 +269,18 @@ function JsonAnalyzer({ onMenuClick }) {
 		}
 	};
 
+	const handleToSheet = () => {
+		try {
+			const parsed = JSON.parse(outputJson);
+			dispatch(setCurrentScreen('/sheet-generator'));
+			navigate('/sheet-generator', {
+				state: { sheetInput: parsed, sheetName: 'JSON Analyser' }
+			});
+		} catch {
+			setAlertMsg('Invalid JSON output or execution incomplete.');
+		}
+	};
+
 	const executePipeline = useCallback(() => {
 		try {
 			let parsedInput = null;
@@ -1200,6 +1212,15 @@ function JsonAnalyzer({ onMenuClick }) {
 									onClick={handleToDashboard}
 								>
 									↗ DASHBOARD
+								</Button>
+								<Button
+									variant="none"
+									size="sm"
+									className="hud-btn-secondary fw-bold py-0 px-2"
+									style={{ fontSize: '0.75rem' }}
+									onClick={handleToSheet}
+								>
+									↗ SHEET
 								</Button>
 							</div>
 						</div>

@@ -11,6 +11,7 @@ import { ReactComponent as FormatIcon } from '../images/format-icon.svg';
 import { ReactComponent as AnalyzeIcon } from '../images/analyze-icon.svg';
 import { ReactComponent as ValidatorIcon } from '../images/validator-icon.svg';
 import { ReactComponent as DataBridgeIcon } from '../images/data-bridge-icon.svg';
+import { ReactComponent as SheetGeneratorIcon } from '../images/sheet-generator-icon.svg';
 import ParticleNetwork from '../Components/ParticleNetwork';
 import PackageJson from '../../package.json';
 import '../Styles/Home.css';
@@ -73,6 +74,7 @@ function FeatureCardItem({ feat, dispatch }) {
 
 function Home({ onMenuClick }) {
 	const dispatch = useDispatch();
+	const featuresRef = useRef(null);
 
 	const features = [
 		{
@@ -155,6 +157,15 @@ function Home({ onMenuClick }) {
 			path: '/data-bridge',
 			color: '#14b8a6',
 			experimental_feature: true
+		},
+		{
+			id: 'sheetGenerator',
+			title: 'Sheet Generator',
+			desc: 'Generate Excel sheets from your data with customizable templates and formatting options.',
+			icon: <SheetGeneratorIcon width="48" height="48" />,
+			path: '/sheet-generator',
+			color: '#63b814',
+			experimental_feature: true
 		}
 	];
 
@@ -199,7 +210,17 @@ function Home({ onMenuClick }) {
 								<div className="fs-4 text-uppercase mb-2 scroll-text">
 									SCROLL_TO_ACCESS
 								</div>
-								<div className="fs-3 scroll-arrow">↓</div>
+								<div
+									className="fs-3 scroll-arrow"
+									onClick={() =>
+										featuresRef.current?.scrollIntoView({
+											behavior: 'smooth'
+										})
+									}
+									style={{ cursor: 'pointer' }}
+								>
+									↓
+								</div>
 							</div>
 						</Col>
 					</Row>
@@ -207,7 +228,7 @@ function Home({ onMenuClick }) {
 			</div>
 
 			{/* Features Section */}
-			<div className="py-5">
+			<div className="py-5" ref={featuresRef}>
 				<Container>
 					<Row className="g-4 justify-content-center pb-5">
 						{features.map((feat, index) => (

@@ -80,6 +80,20 @@ function JsonValidator({ onMenuClick }) {
 		}
 	};
 
+	const handleToSheet = () => {
+		try {
+			const parsed = JSON.parse(editorRef.current.getValue());
+			dispatch(setCurrentScreen('/sheet-generator'));
+			navigate('/sheet-generator', {
+				state: { sheetInput: parsed, sheetName: 'JSON Validator' }
+			});
+		} catch {
+			setAlertMsg(
+				'JSON is invalid. Please fix errors before sending it to the Sheet Generator.'
+			);
+		}
+	};
+
 	return (
 		<div className="p-4 tool-page-bg theme-blue d-flex flex-column vh-100 overflow-hidden">
 			<div className="glass-panel py-2 px-3 mb-3 d-flex flex-wrap align-items-center justify-content-between border-0 flex-shrink-0">
@@ -119,6 +133,14 @@ function JsonValidator({ onMenuClick }) {
 								EDITOR // VALIDATION_LAYER
 							</span>
 							<div className="d-flex gap-2">
+								<Button
+									variant="none"
+									size="sm"
+									className="hud-btn-secondary fw-bold py-0 px-2"
+									onClick={handleToSheet}
+								>
+									↗ SHEET
+								</Button>
 								<Button
 									variant="none"
 									className="hud-btn-secondary fw-bold py-0 px-3"
